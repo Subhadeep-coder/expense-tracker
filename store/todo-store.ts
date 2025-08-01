@@ -14,7 +14,6 @@ interface Todo {
 
 interface TodoState {
   todos: Todo[];
-  initialized: boolean;
   setTodos: (todos: Todo[]) => void;
   addTodo: (todo: Todo) => void;
   updateTodoStatus: (id: string, status: Todo["status"]) => void;
@@ -25,9 +24,8 @@ interface TodoState {
 
 export const useTodoStore = create<TodoState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       todos: [],
-      initialized: false,
 
       setTodos: (todos) => set({ todos }),
 
@@ -55,22 +53,17 @@ export const useTodoStore = create<TodoState>()(
           todos: state.todos.filter((todo) => todo.id !== id),
         })),
 
-      // Initialize todos only once when the component mounts
+      // Always sync with server data - remove the initialization guard
       initializeTodos: (serverTodos) => {
-        const { initialized } = get();
-        if (!initialized) {
-          set({
-            todos: serverTodos,
-            initialized: true,
-          });
-        }
+        set({
+          todos: serverTodos,
+        });
       },
     }),
     {
       name: "todo-store",
       partialize: (state) => ({
         todos: state.todos,
-        initialized: state.initialized,
       }),
     },
   ),

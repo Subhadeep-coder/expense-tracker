@@ -44,7 +44,6 @@ export function AnalyticsDashboard({ expenses }: AnalyticsDashboardProps) {
   useEffect(() => {
     const locale = "en-IN";
     const region = "IN";
-    console.log(locale, region);
     setCurrency(REGION_CURRENCY_MAP[region.toUpperCase()] || "USD");
   }, []);
 

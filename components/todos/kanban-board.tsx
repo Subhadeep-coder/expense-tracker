@@ -84,10 +84,8 @@ export function KanbanBoard({ todos: initialTodos }: KanbanBoardProps) {
       | "DONE";
     const oldStatus = source.droppableId as "TODO" | "IN_PROGRESS" | "DONE";
 
-    // Update local state immediately
     updateTodoStatus(draggableId, newStatus);
 
-    // Update in database
     try {
       const response = await fetch(`/api/todos/${draggableId}`, {
         method: "PATCH",
@@ -100,7 +98,6 @@ export function KanbanBoard({ todos: initialTodos }: KanbanBoardProps) {
       }
     } catch (error) {
       console.error("Error updating todo:", error);
-      // Revert on error
       updateTodoStatus(draggableId, oldStatus);
     }
   };

@@ -30,7 +30,7 @@ const ajProtectedPOST = async (req: Request, res: Response) => {
 
   const decision = await aj.protect(req);
 
-  console.log("Arcjet decision", decision);
+  // console.log("Arcjet decision", decision);
 
   if (decision.isDenied()) {
     if (decision.reason.isRateLimit()) {

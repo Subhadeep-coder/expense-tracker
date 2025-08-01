@@ -12,6 +12,8 @@ import {
   BarChart3,
   LogOut,
 } from "lucide-react";
+import { useAIInsightsStore } from "@/store/ai-insight-store";
+import { useTodoStore } from "@/store/todo-store";
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -23,7 +25,14 @@ const navigation = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const { setInsights } = useAIInsightsStore();
+  const { setTodos } = useTodoStore();
 
+  const handleLogout = () => {
+    signOut({ callbackUrl: "/auth/signin" });
+    setTodos([]);
+    setInsights("");
+  };
   return (
     <div className="flex flex-col h-full bg-white border-r border-gray-200">
       <div className="p-6">
@@ -54,7 +63,7 @@ export function Sidebar() {
         <Button
           variant="ghost"
           className="w-full justify-start text-gray-600 hover:text-gray-900"
-          onClick={() => signOut({ callbackUrl: "/auth/signin" })}
+          onClick={handleLogout}
         >
           <LogOut className="mr-3 h-5 w-5" />
           Sign Out

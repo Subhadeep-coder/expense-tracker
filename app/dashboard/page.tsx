@@ -65,7 +65,6 @@ export default async function Dashboard() {
 
   const totalExpenses = totalExpensesResult._sum.amount || 0;
   const totalIncome = totalIncomeResult._sum.amount || 0;
-  console.log("totalExpenses: ", totalExpenses);
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-8">
